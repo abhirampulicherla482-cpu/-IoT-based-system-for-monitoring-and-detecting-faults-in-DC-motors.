@@ -1,6 +1,4 @@
-# ⚡ Smart Motor Predictive Maintenance & Fault Detection
-
-Condition Monitoring and Predictive Maintenance System for DC Motors using ESP32, INA219, MPU6050, DHT11, and a Web Dashboard.
+# Iot Based Fault Detection System In The DC Motor
 
 ---
 

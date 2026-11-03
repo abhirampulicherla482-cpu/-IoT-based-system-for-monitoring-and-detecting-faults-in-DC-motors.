@@ -1,104 +1,86 @@
-# IoT-Based Fault Detection System in DC Motor
+# ⚡ Smart Motor Predictive Maintenance & Fault Detection
 
-## Project Overview
+Condition Monitoring and Predictive Maintenance System for DC Motors using ESP32, INA219, MPU6050, DHT11, and a Web Dashboard.
 
-The IoT-Based Fault Detection System in DC Motor is designed to monitor the operating conditions of a DC motor and identify abnormal operating behaviour using sensor-based monitoring and IoT technology.
+---
 
-The system uses an ESP32 microcontroller interfaced with multiple sensors to measure electrical, thermal and vibration parameters. The collected data is processed to identify abnormal conditions and displayed through a monitoring dashboard.
+## 📁 Project Structure
 
-The system also supports motor control and alert mechanisms to improve monitoring and operational safety.
+```text
+untitled folder 2/
+├── SmartMotor_Firmware/
+│   └── SmartMotor_Firmware.ino   # Complete ESP32 Arduino Sketch with Wi-Fi & REST API
+├── index.html                    # Clean RFID-Style HTML5 Dashboard
+├── style.css                     # Simple & Clean Light Dashboard Stylesheet
+├── script.js                     # Real-time Telemetry Client & Connection Controller
+└── README.md                     # Setup & Demo Guide
 
-## Objectives
+Desktop/
+└── smart_motor.html              # Standalone single-file dashboard (double-click to open!)
+```
 
-- Monitor the operating conditions of a DC motor.
-- Measure voltage, current, power, temperature and vibration.
-- Identify abnormal motor operating conditions.
-- Display real-time sensor information through a dashboard.
-- Provide motor ON/OFF control.
-- Implement cooling fan and buzzer control based on operating conditions.
+---
 
-## Hardware Components
+## 🔌 Hardware Pinout (ESP32)
 
-| Component | Purpose |
-|---|---|
-| ESP32 Development Board | Main controller and Wi-Fi connectivity |
-| DC Motor | Motor under monitoring |
-| INA219 Sensor | Voltage, current and power measurement |
-| MPU6050 Sensor | Acceleration and vibration monitoring |
-| DHT11 Sensor | Temperature and humidity measurement |
-| 16×2 LCD | Displays sensor readings and system status |
-| Relay Module | Motor ON/OFF control |
-| DC Fan | Cooling mechanism |
-| Buzzer | Audible warning indication |
+| Component | ESP32 GPIO Pin | Protocol / Type | Function |
+| :--- | :--- | :--- | :--- |
+| **INA219** | **SDA: 21, SCL: 22** | I2C | Bus Voltage (V), Current (mA), Power (mW) |
+| **MPU6050** | **SDA: 21, SCL: 22** | I2C | Total Acceleration & Vibration Dynamics ($m/s^2$) |
+| **DHT11** | **GPIO 33** | Single-Wire Digital | Motor Enclosure Temperature (°C) & Humidity (%) |
+| **16x2 LCD** | **RS: 15, EN: 2, D4: 4, D5: 16, D6: 17, D7: 5** | 4-bit Parallel | Local Telemetry Display |
+| **DC Motor Relay**| **GPIO 32** | Digital Output (Active LOW) | Main Motor Power Cutoff |
+| **Cooling Fan** | **GPIO 23** | Digital Output (Active HIGH)| Automated Enclosure Cooling |
+| **Alarm Buzzer** | **GPIO 18** | Digital Output (Active HIGH)| Abnormal Condition Audible Alarm |
 
-## Software and Technologies
+---
 
-- ESP32 Programming
-- Arduino IDE
-- Embedded C / C++
-- Wi-Fi Communication
-- Sensor Interfacing
-- Web-Based Monitoring Dashboard
+## 🌐 Wi-Fi Configuration
 
-## Working Principle
+Configured in `SmartMotor_Firmware.ino`:
+```cpp
+#define USE_ENTERPRISE_WIFI false
+const char* STANDARD_SSID = "ACTFIBERNET";     // Your Wi-Fi router SSID
+const char* STANDARD_PASS = "act12345";        // Wi-Fi password (small letters)
+```
 
-1. The ESP32 initializes the connected sensors and hardware components.
-2. The INA219 measures motor voltage, current and power.
-3. The MPU6050 measures acceleration and vibration.
-4. The DHT11 monitors temperature and humidity.
-5. The ESP32 processes the collected sensor readings.
-6. The readings are compared with predefined threshold values to identify abnormal operating conditions.
-7. The system activates the buzzer and cooling fan when abnormal conditions are detected.
-8. Sensor readings and motor status are displayed on the monitoring dashboard.
-9. The dashboard provides controls for motor ON/OFF operation, cooling fan and buzzer.
+### Soft-AP Fallback:
+If the ESP32 cannot connect to `ACTFIBERNET` within 15 seconds, it automatically creates its own Access Point:
+- **SSID**: `SmartMotor-AP`
+- **Password**: `12345678`
+- **Dashboard URL**: `http://192.168.4.1/`
 
-## Fault Detection Parameters
+---
 
-The system monitors the following parameters:
+## 🚀 How to Run the Project
 
-- Voltage
-- Current
-- Power
-- Temperature
-- Humidity
-- Acceleration and vibration
+### Step 1: Install Arduino Libraries
+In Arduino IDE, open **Tools > Manage Libraries...** and install:
+1. `Adafruit INA219`
+2. `Adafruit MPU6050`
+3. `Adafruit Unified Sensor`
+4. `DHT sensor library` by Adafruit
+5. `LiquidCrystal` (built-in)
 
-The implemented warning thresholds documented in the project include:
+### Step 2: Upload Firmware
+1. Open `SmartMotor_Firmware.ino` in Arduino IDE.
+2. Select your board: **ESP32 Dev Module**.
+3. Select your COM Port and click **Upload**.
+4. Open the Serial Monitor (115200 baud). The ESP32 will connect to `ACTFIBERNET` and print its IP address (e.g., `192.168.1.50`). The LCD also shows the IP.
 
-- Temperature above 40°C
-- Current above 100 mA
-- Acceleration of 11 m/s² or higher
+### Step 3: Open the Dashboard
+- **Standalone Double-Click**: Double-click `smart_motor.html` on your Desktop (or `index.html` in this folder).
+- **Enter IP**: Enter the ESP32's IP address (shown on LCD) and click **Connect**.
+- **Live Stream**: The dashboard connects, displays real motor values (health, vibration, current, voltage, temperature), and streams readings into the live table.
+- **Direct from ESP32**: You can also open `http://<ESP32_IP>/` in any browser on your phone or laptop.
 
-## Dashboard Features
+---
 
-- Real-time motor monitoring
-- Motor operating status
-- Motor health indicator
-- Voltage and current readings
-- Power consumption monitoring
-- Temperature and humidity monitoring
-- Vibration monitoring
-- Motor ON/OFF control
-- Cooling fan control
-- Buzzer testing
-- Recent sensor telemetry log
+## 🎯 Predictive Maintenance Rules & Thresholds
 
-## Applications
-
-- Industrial motor monitoring
-- Electrical equipment monitoring
-- Motor condition monitoring
-- Industrial automation
-- Motor fault identification
-
-## Project Status
-
-**Core Project Completed**
-
-The ESP32-based motor monitoring system, sensor interfacing, fault detection logic and dashboard-based monitoring and control have been implemented.
-
-## Author
-
-Pulicherla Abhiram
-
-Electronics and Communication Engineering
+| Fault Condition | Primary Metric | Critical Trigger | Automated Action |
+| :--- | :--- | :--- | :--- |
+| **Bearing Wear / Rotor Misalignment** | MPU6050 Vibration ($a_{total}$) | $\ge 11.0\,m/s^2$ | Buzzer ON, Health degraded by 40% |
+| **Motor Stall / Rotor Lock** | INA219 Current ($I_{mA}$) | $> 100.0\,mA$ | Buzzer ON, Health degraded by 45% |
+| **Thermal Overload** | DHT11 Temperature ($T$) | $> 40.0\,^\circ C$ | Buzzer ON, Cooling Fan ON, Health -35% |
+| **Supply Voltage Sag** | INA219 Voltage ($V_{bus}$) | $< 9.0\,V$ | Health degraded by 15% |

@@ -5,18 +5,17 @@
 ## 📁 Project Structure
 
 ```text
-untitled folder 2/
-├── SmartMotor_Firmware/
-│   └── SmartMotor_Firmware.ino   # Complete ESP32 Arduino Sketch with Wi-Fi & REST API
-├── index.html                    # Clean RFID-Style HTML5 Dashboard
-├── style.css                     # Simple & Clean Light Dashboard Stylesheet
-├── script.js                     # Real-time Telemetry Client & Connection Controller
-└── README.md                     # Setup & Demo Guide
+## 📁 Project Structure
 
-Desktop/
-└── smart_motor.html              # Standalone single-file dashboard (double-click to open!)
+```text
+IoT-Based-DC-Motor-Fault-Detection/
+│
+├── SmartMotor_Firmware.ino   # ESP32 firmware and sensor interfacing
+├── index.html                # Web dashboard structure
+├── style.css                 # Dashboard styling
+├── script.js                 # Dashboard functionality
+└── README.md                 # Project documentation
 ```
-
 ---
 
 ## 🔌 Hardware Pinout (ESP32)

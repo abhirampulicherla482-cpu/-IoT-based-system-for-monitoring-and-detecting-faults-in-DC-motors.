@@ -1,83 +1,56 @@
-# Iot Based Fault Detection System In The DC Motor
+# Welcome to your Expo app 👋
 
----
+This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
-## 📁 Project Structure
+## Get started
 
-```text
-## 📁 Project Structure
+1. Install dependencies
 
-```text
-IoT-Based-DC-Motor-Fault-Detection/
-│
-├── SmartMotor_Firmware.ino   # ESP32 firmware and sensor interfacing
-├── index.html                # Web dashboard structure
-├── style.css                 # Dashboard styling
-├── script.js                 # Dashboard functionality
-└── README.md                 # Project documentation
-```
----
+   ```bash
+   npm install
+   ```
 
-## 🔌 Hardware Pinout (ESP32)
+2. Start the app
 
-| Component | ESP32 GPIO Pin | Protocol / Type | Function |
-| :--- | :--- | :--- | :--- |
-| **INA219** | **SDA: 21, SCL: 22** | I2C | Bus Voltage (V), Current (mA), Power (mW) |
-| **MPU6050** | **SDA: 21, SCL: 22** | I2C | Total Acceleration & Vibration Dynamics ($m/s^2$) |
-| **DHT11** | **GPIO 33** | Single-Wire Digital | Motor Enclosure Temperature (°C) & Humidity (%) |
-| **16x2 LCD** | **RS: 15, EN: 2, D4: 4, D5: 16, D6: 17, D7: 5** | 4-bit Parallel | Local Telemetry Display |
-| **DC Motor Relay**| **GPIO 32** | Digital Output (Active LOW) | Main Motor Power Cutoff |
-| **Cooling Fan** | **GPIO 23** | Digital Output (Active HIGH)| Automated Enclosure Cooling |
-| **Alarm Buzzer** | **GPIO 18** | Digital Output (Active HIGH)| Abnormal Condition Audible Alarm |
+   ```bash
+   npx expo start
+   ```
 
----
+In the output, you'll find options to open the app in a
 
-## 🌐 Wi-Fi Configuration
+- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
+- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
+- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
+- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
 
-Configured in `SmartMotor_Firmware.ino`:
-```cpp
-#define USE_ENTERPRISE_WIFI false
-const char* STANDARD_SSID = "ACTFIBERNET";     // Your Wi-Fi router SSID
-const char* STANDARD_PASS = "act12345";        // Wi-Fi password (small letters)
+You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+
+## Get a fresh project
+
+When you're ready, run:
+
+```bash
+npm run reset-project
 ```
 
-### Soft-AP Fallback:
-If the ESP32 cannot connect to `ACTFIBERNET` within 15 seconds, it automatically creates its own Access Point:
-- **SSID**: `SmartMotor-AP`
-- **Password**: `12345678`
-- **Dashboard URL**: `http://192.168.4.1/`
+This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
 
----
+### Other setup steps
 
-## 🚀 How to Run the Project
+- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
+- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
+- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
 
-### Step 1: Install Arduino Libraries
-In Arduino IDE, open **Tools > Manage Libraries...** and install:
-1. `Adafruit INA219`
-2. `Adafruit MPU6050`
-3. `Adafruit Unified Sensor`
-4. `DHT sensor library` by Adafruit
-5. `LiquidCrystal` (built-in)
+## Learn more
 
-### Step 2: Upload Firmware
-1. Open `SmartMotor_Firmware.ino` in Arduino IDE.
-2. Select your board: **ESP32 Dev Module**.
-3. Select your COM Port and click **Upload**.
-4. Open the Serial Monitor (115200 baud). The ESP32 will connect to `ACTFIBERNET` and print its IP address (e.g., `192.168.1.50`). The LCD also shows the IP.
+To learn more about developing your project with Expo, look at the following resources:
 
-### Step 3: Open the Dashboard
-- **Standalone Double-Click**: Double-click `smart_motor.html` on your Desktop (or `index.html` in this folder).
-- **Enter IP**: Enter the ESP32's IP address (shown on LCD) and click **Connect**.
-- **Live Stream**: The dashboard connects, displays real motor values (health, vibration, current, voltage, temperature), and streams readings into the live table.
-- **Direct from ESP32**: You can also open `http://<ESP32_IP>/` in any browser on your phone or laptop.
+- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
+- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
 
----
+## Join the community
 
-## 🎯 Predictive Maintenance Rules & Thresholds
+Join our community of developers creating universal apps.
 
-| Fault Condition | Primary Metric | Critical Trigger | Automated Action |
-| :--- | :--- | :--- | :--- |
-| **Bearing Wear / Rotor Misalignment** | MPU6050 Vibration ($a_{total}$) | $\ge 11.0\,m/s^2$ | Buzzer ON, Health degraded by 40% |
-| **Motor Stall / Rotor Lock** | INA219 Current ($I_{mA}$) | $> 100.0\,mA$ | Buzzer ON, Health degraded by 45% |
-| **Thermal Overload** | DHT11 Temperature ($T$) | $> 40.0\,^\circ C$ | Buzzer ON, Cooling Fan ON, Health -35% |
-| **Supply Voltage Sag** | INA219 Voltage ($V_{bus}$) | $< 9.0\,V$ | Health degraded by 15% |
+- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
+- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.

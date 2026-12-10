@@ -665,23 +665,6 @@ The following enhancements are proposed for future development:
 - Water pumping stations.
 - Remote equipment monitoring.
 - Industrial predictive maintenance systems.
-
----
-
-# 16. Team Members
-
-| Register Number | Team Member |
-|---|---|
-| AP24110020073 | Anish |
-| AP24110020114 | Abhiram |
-| AP24110020088 | Trihas |
-| AP24110020132 | Bharath Varma |
-
-**Project Guide:** Rupesh Kumar Yadav  
-**Department:** Electronics and Communication Engineering  
-**Institution:** SRM University–AP  
-**Academic Year:** 2025–2026
-
 ---
 
 # 17. Conclusion

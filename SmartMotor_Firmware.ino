@@ -16,7 +16,7 @@
 
 // IMPORTANT: Replace this placeholder with your 32-character Device Auth Token from Blynk Console!
 // If this is left as "PASTE_YOUR_DEVICE_AUTH_TOKEN_HERE", Blynk will immediately disconnect with "Invalid auth token"!
-#define BLYNK_AUTH_TOKEN "9SKK7O-qh5QAagXD5vBNFcr7Jfg1DWVn"
+#define BLYNK_AUTH_TOKEN "PASTE_YOUR_DEVICE_AUTH_TOKEN_HERE"
 
 #include <BlynkSimpleEsp32.h>
 
@@ -28,18 +28,18 @@
 
 #define USE_ENTERPRISE_WIFI false
 
-const char* EAP_SSID     = "srmap-byod";
-const char* EAP_IDENTITY = "AP24110020114";      
-const char* EAP_USERNAME = "AP24110020114";       
-const char* EAP_PASSWORD = "YOUR_PASSWORD";      
+const char* EAP_SSID     = "YOUR_ENTERPRISE_SSID";
+const char* EAP_IDENTITY = "YOUR_COLLEGE_ID";      
+const char* EAP_USERNAME = "YOUR_COLLEGE_ID";       
+const char* EAP_PASSWORD = "YOUR_COLLEGE_PASSWORD";      
 
 // Wi-Fi Credentials for Internet Access
-const char* STANDARD_SSID = "project";        // Your Wi-Fi router or mobile hotspot SSID
-const char* STANDARD_PASS = "12345678";       // Password
+const char* STANDARD_SSID = "YOUR_WIFI_SSID";        // Your Wi-Fi router or mobile hotspot SSID
+const char* STANDARD_PASS = "YOUR_WIFI_PASSWORD";       // Password
 
 // Local Hotspot (Fallback)
 const char* AP_SSID = "SmartMotor-AP";
-const char* AP_PASS = "act12345";
+const char* AP_PASS = "YOUR_AP_PASSWORD";
 
 WebServer server(80);
 
